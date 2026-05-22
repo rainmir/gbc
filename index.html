@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>부천온 (Bucheon ON) | 스마트 부천 여행 가이드 & 플래너</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="경기도 부천시의 대표 명소, 사계절 축제, 맛집 정보를 탐색하고 나만의 맞춤형 부천 여행 일정을 계획해 보세요. 실시간 드래그/클릭 방식의 일자별 플래너 제공!">
+  <meta name="keywords" content="부천, 부천여행, 부천관광, 여행플래너, 한국만화박물관, 부천자연생태공원, 상동호수공원, 부천아트센터, 경기도여행">
+  <meta name="author" content="부천온 (Bucheon ON)">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bucheon-on.example.com/">
+  <meta property="og:title" content="부천온 (Bucheon ON) | 스마트 부천 여행 가이드 & 플래너">
+  <meta property="og:description" content="경기도 부천시의 아름다운 명소와 축제를 둘러보고, 원클릭 테마 코스와 편리한 스마트 플래너로 여행 일정을 알차게 계획하세요!">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="부천온 (Bucheon ON) | 스마트 부천 여행 가이드 & 플래너">
+  <meta property="twitter:description" content="경기도 부천시 여행 계획을 손쉽게 세우는 일자별 코스 플래너 및 관광 코스 무료 제공.">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Header / Navigation -->
+  <header id="app-header">
+    <div class="header-container">
+      <a href="#" class="logo-area" id="logo-button">
+        <div class="logo-icon">
+          <i data-lucide="map-pin"></i>
+        </div>
+        <span class="logo-text">부천<span>온</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav id="desktop-nav">
+        <ul>
+          <li><button class="nav-btn active" data-tab="home" id="nav-home-btn"><i data-lucide="home"></i> 홈</button></li>
+          <li><button class="nav-btn" data-tab="explore" id="nav-explore-btn"><i data-lucide="compass"></i> 명소 탐방</button></li>
+          <li><button class="nav-btn" data-tab="planner" id="nav-planner-btn"><i data-lucide="calendar"></i> 여행 플래너</button></li>
+          <li><button class="nav-btn" data-tab="festivals" id="nav-festivals-btn"><i data-lucide="sparkles"></i> 축제 & 푸드</button></li>
+        </ul>
+      </nav>
+
+      <!-- Right Actions (Theme + Mobile Menu Toggle) -->
+      <div class="header-actions">
+        <button id="theme-toggle-btn" class="action-circle-btn" aria-label="테마 전환" title="다크/라이트 테마 변경">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        <button id="mobile-menu-btn" class="action-circle-btn" aria-label="메뉴 열기">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer">
+      <div class="drawer-header">
+        <span class="logo-text">부천<span>온</span></span>
+        <button id="close-drawer-btn" class="action-circle-btn"><i data-lucide="x"></i></button>
+      </div>
+      <ul class="drawer-menu">
+        <li><button class="drawer-btn active" data-tab="home" id="mob-home-btn"><i data-lucide="home"></i> 홈</button></li>
+        <li><button class="drawer-btn" data-tab="explore" id="mob-explore-btn"><i data-lucide="compass"></i> 명소 탐방</button></li>
+        <li><button class="drawer-btn" data-tab="planner" id="mob-planner-btn"><i data-lucide="calendar"></i> 여행 플래너</button></li>
+        <li><button class="drawer-btn" data-tab="festivals" id="mob-festivals-btn"><i data-lucide="sparkles"></i> 축제 & 푸드</button></li>
+      </ul>
+    </div>
+    <div id="drawer-overlay"></div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main id="main-content">
+
+    <!-- ================= HOME SECTION ================= -->
+    <section id="sect-home" class="tab-section active">
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-badge"><i data-lucide="map"></i> 경기도 문화특별시</span>
+          <h1 class="hero-title">상상이 현실로,<br>매혹적인 <span>부천</span> 속으로</h1>
+          <p class="hero-desc">화려한 만화의 세계, 싱그러운 생태 자연, 깊이 있는 클래식 선율이 가득한 도시. 지금 나만의 맞춤형 부천 여행 계획을 간편하게 짜보세요.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="hero-start-btn">여행 플래너 시작하기 <i data-lucide="arrow-right"></i></button>
+            <button class="btn btn-secondary" id="hero-explore-btn">인기 명소 둘러보기</button>
+          </div>
+        </div>
+        <div class="scroll-indicator">
+          <span>아래로 스크롤하여 더 알아보기</span>
+          <div class="mouse-icon"><div class="wheel"></div></div>
+        </div>
+      </div>
+
+      <!-- Why Bucheon Section -->
+      <div class="content-container">
+        <div class="section-header">
+          <h2 class="sub-title">Why Bucheon?</h2>
+          <p class="section-desc">문화와 자연이 살아 숨쉬는 부천의 대표적인 3대 매력 코드</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon-box card-purple">
+              <i data-lucide="palette"></i>
+            </div>
+            <h3>판타지 & 만화의 메카</h3>
+            <p>세계적인 웹툰·애니메이션 산업의 메카이자 부천국제판타지영화제(BIFAN)가 열리는 서브컬처와 상상력의 성지입니다.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon-box card-green">
+              <i data-lucide="trees"></i>
+            </div>
+            <h3>도심 속 초록 생태 쉼터</h3>
+            <p>상동호수공원, 부천자연생태공원, 백만송이장미원 등 바쁜 일상에서 벗어나 사계절 자연을 호흡할 수 있는 힐링 가득 정원 도시입니다.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon-box card-blue">
+              <i data-lucide="music"></i>
+            </div>
+            <h3>격조 높은 문화예술 도시</h3>
+            <p>국내 최고 음향 시설을 자랑하는 '부천아트센터'의 오케스트라 선율부터 스트리트 댄스 B-Boy 세계 대회까지, 전 세대를 아우르는 축제의 도시입니다.</p>
+          </div>
+        </div>
+
+        <!-- Curated Preset Courses -->
+        <div class="preset-courses-container">
+          <div class="section-header">
+            <h2 class="sub-title"><i data-lucide="navigation"></i> 부천 추천 시그니처 코스</h2>
+            <p class="section-desc">무엇부터 해야 할지 모를 여행자들을 위한 완벽한 원클릭 가이드</p>
+          </div>
+
+          <div class="courses-grid">
+            <!-- Course 1 -->
+            <div class="course-card">
+              <div class="course-badge">당일치기 코스</div>
+              <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=80')"></div>
+              <div class="course-body">
+                <h3>만화와 예술, 상상력 투어</h3>
+                <p>한국만화박물관에서 웹툰 역사 체험을 하고 한옥마을 다도 체험을 거쳐 미디어아트 레노부르크에서 화려하게 마감하는 이색 문화 루트</p>
+                <div class="course-steps">
+                  <span class="step-tag">한국만화박물관</span>
+                  <i data-lucide="chevron-right" class="step-arrow"></i>
+                  <span class="step-tag">부천한옥마을</span>
+                  <i data-lucide="chevron-right" class="step-arrow"></i>
+                  <span class="step-tag">레노부르크 뮤지엄</span>
+                </div>
+                <button class="btn btn-preset-load" data-preset="culture">이 코스로 계획 시작 <i data-lucide="calendar-plus"></i></button>
+              </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="course-card">
+              <div class="course-badge text-green">힐링/피크닉</div>
+              <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80')"></div>
+              <div class="course-body">
+                <h3>싱그러운 숲 & 공원 힐링 투어</h3>
+                <p>부천자연생태공원에서 희귀 식물과 식물원을 산책하고, 상동호수공원에서 아름다운 갈대숲과 평화로운 호수 노을을 감상하는 피크닉 최적 코스</p>
+                <div class="course-steps">
+                  <span class="step-tag">자연생태공원</span>
+                  <i data-lucide="chevron-right" class="step-arrow"></i>
+                  <span class="step-tag">상동호수공원</span>
+                  <i data-lucide="chevron-right" class="step-arrow"></i>
+                  <span class="step-tag">중앙공원</span>
+                </div>
+                <button class="btn btn-preset-load" data-preset="healing">이 코스로 계획 시작 <i data-lucide="calendar-plus"></i></button>
+              </div>
+            </div>
+
+            <!-- Course 3 -->
+            <div class="course-card">
+              <div class="course-badge text-pink">낭만 데이트</div>
+              <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80')"></div>
+              <div class="course-body">
+                <h3>설렘 가득, 로맨틱 데이트 코스</h3>
+                <p>눈부신 백만송이장미원에서 수억 송이 장미와 인생샷을 남기고 부천아트센터에서 황홀한 클래식 공연을 관람한 뒤 상동 먹거리 골목에서 와인 한 잔을 곁들이는 연인 추천 코스</p>
+                <div class="course-steps">
+                  <span class="step-tag">백만송이장미원</span>
+                  <i data-lucide="chevron-right" class="step-arrow"></i>
+                  <span class="step-tag">부천아트센터</span>
+                  <i data-lucide="chevron-right" class="step-arrow"></i>
+                  <span class="step-tag">중상동 먹거리촌</span>
+                </div>
+                <button class="btn btn-preset-load" data-preset="romantic">이 코스로 계획 시작 <i data-lucide="calendar-plus"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPLORE SECTION ================= -->
+    <section id="sect-explore" class="tab-section">
+      <div class="content-container">
+        <div class="section-header">
+          <h1 class="main-title">부천 명소 탐방</h1>
+          <p class="section-desc">원하는 테마의 명소를 찾고, 여행 상세 정보와 꿀팁을 확인하세요.</p>
+        </div>
+
+        <!-- Filter and Search bar -->
+        <div class="filter-search-container">
+          <div class="search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="spot-search-input" placeholder="가고 싶은 명소를 입력하세요 (예: 만화박물관, 공원...)">
+            <button id="clear-search-btn" class="clear-btn"><i data-lucide="x"></i></button>
+          </div>
+
+          <div class="category-filters" id="explore-filters">
+            <button class="filter-pill active" data-category="all">전체</button>
+            <button class="filter-pill" data-category="culture">🎨 문화/예술</button>
+            <button class="filter-pill" data-category="nature">🌳 자연/생태</button>
+            <button class="filter-pill" data-category="family">🛖 역사/가족</button>
+            <button class="filter-pill" data-category="entertainment">🎠 액티비티/도심</button>
+          </div>
+        </div>
+
+        <!-- Filter active label or empty state -->
+        <div id="search-status-text" class="status-msg"></div>
+
+        <!-- Spots Cards Grid -->
+        <div class="spots-grid" id="spots-grid-container">
+          <!-- Dynamic rendering by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLANNER SECTION ================= -->
+    <section id="sect-planner" class="tab-section">
+      <div class="content-container">
+        <div class="section-header">
+          <h1 class="main-title">나만의 부천 여행 플래너</h1>
+          <p class="section-desc">왼쪽의 명소를 클릭해 여행일정에 담고 자유롭게 순서를 드래그/조정하며 나만의 완벽한 여행 동선을 완성해 보세요!</p>
+        </div>
+
+        <div class="planner-layout">
+          <!-- Left Column: Day Schedules and Timeline -->
+          <div class="planner-builder-column">
+            <!-- Planner Header / Controls -->
+            <div class="planner-card planner-controls-card">
+              <div class="planner-theme-quickloader">
+                <span class="quick-label"><i data-lucide="award"></i> 테마 추천 코스 신속 적용:</span>
+                <div class="preset-links">
+                  <button class="btn-preset-link" data-preset="culture">#만화체험</button>
+                  <button class="btn-preset-link" data-preset="healing">#자연힐링</button>
+                  <button class="btn-preset-link" data-preset="romantic">#로맨틱데이트</button>
+                </div>
+              </div>
+
+              <div class="day-tabs-row">
+                <div class="day-tabs" id="day-tabs-container">
+                  <!-- Dynamic tabs (Day 1, Day 2...) -->
+                </div>
+                <div class="day-action-buttons">
+                  <button id="add-day-btn" class="btn btn-sm btn-icon" title="여행 일수 추가"><i data-lucide="plus"></i> 일차 추가</button>
+                  <button id="remove-day-btn" class="btn btn-sm btn-icon btn-danger-outline" title="마지막 일수 제거"><i data-lucide="minus"></i> 일차 삭제</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Day Schedule Panel -->
+            <div class="planner-card schedule-panel-card">
+              <div class="schedule-header">
+                <h2 id="active-day-title">Day 1 일정</h2>
+                <div class="schedule-actions">
+                  <button id="clear-day-btn" class="btn btn-sm btn-text-danger"><i data-lucide="trash-2"></i> 이 날 비우기</button>
+                </div>
+              </div>
+
+              <!-- Route summary indicator -->
+              <div class="route-line-map" id="route-line-visual">
+                <!-- A dynamic representation of: Spot 1 -> Spot 2 -> Spot 3 -->
+                <div class="route-placeholder">일정에 명소를 추가하면 동선 맵이 형성됩니다.</div>
+              </div>
+
+              <!-- Day list items (Drag/sort container) -->
+              <div class="schedule-items-list" id="schedule-items-container">
+                <!-- Dynamic schedule cards with delete buttons, up/down sorter, note editor -->
+              </div>
+            </div>
+
+            <!-- Planner Memo and Export -->
+            <div class="planner-card notes-export-card">
+              <div class="card-grid-half">
+                <div class="memo-container">
+                  <h3><i data-lucide="edit-3"></i> 여행 전체 메모 및 준비물</h3>
+                  <textarea id="planner-general-notes" placeholder="챙겨야 할 준비물, 교통수단 팁 등을 여기에 메모해 보세요... (자동 저장됨)"></textarea>
+                </div>
+                <div class="export-container">
+                  <h3><i data-lucide="save"></i> 일정 보관 및 출력</h3>
+                  <p>일정표는 브라우저에 자동 세이브됩니다. 친구들과 공유하거나 종이로 가지고 다닐 수 있게 인쇄해 보세요.</p>
+                  <div class="export-buttons-group">
+                    <button class="btn btn-outline" id="btn-print-plan"><i data-lucide="printer"></i> 일정표 인쇄 / PDF 저장</button>
+                    <button class="btn btn-danger-outline" id="btn-reset-all"><i data-lucide="refresh-cw"></i> 모든 일정 초기화</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Spots Drawer (Selector) -->
+          <div class="planner-selector-column">
+            <div class="planner-card selector-card">
+              <div class="selector-header">
+                <h3>명소 추가 풀</h3>
+                <p>일정에 넣고 싶은 장소의 <b>+</b> 버튼을 누르면 현재 설정된 일차에 바로 추가됩니다.</p>
+              </div>
+
+              <!-- Selector Search -->
+              <div class="selector-filter-row">
+                <div class="compact-search">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="planner-spot-search" placeholder="명소 검색...">
+                </div>
+                <select id="planner-spot-category" class="compact-select">
+                  <option value="all">모든 분류</option>
+                  <option value="culture">🎨 문화/예술</option>
+                  <option value="nature">🌳 자연/생태</option>
+                  <option value="family">🛖 역사/가족</option>
+                  <option value="entertainment">🎠 액티비티</option>
+                </select>
+              </div>
+
+              <!-- Selector Cards Container -->
+              <div class="selector-spots-list" id="selector-spots-container">
+                <!-- Dynamically filled with simple spot selection tiles -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FESTIVALS & FOOD SECTION ================= -->
+    <section id="sect-festivals" class="tab-section">
+      <div class="content-container">
+        <!-- Festivals Header -->
+        <div class="section-header">
+          <h1 class="main-title">부천 축제 & 푸드 가이드</h1>
+          <p class="section-desc">부천의 열정 넘치는 사계절 문화 축제와 입을 즐겁게 해줄 먹거리 타운을 소개합니다.</p>
+        </div>
+
+        <!-- Tabs inside section: Festivals / Food -->
+        <div class="internal-tab-buttons">
+          <button class="int-tab-btn active" data-subtab="festivals-sub" id="subtab-fest-btn"><i data-lucide="sparkles"></i> 4계절 문화 축제</button>
+          <button class="int-tab-btn" data-subtab="food-sub" id="subtab-food-btn"><i data-lucide="utensils"></i> 부천 대표 미식 투어</button>
+        </div>
+
+        <!-- SUBTAB 1: Festivals Timeline -->
+        <div id="sub-festivals-sub" class="subtab-content active">
+          <div class="festival-timeline">
+            <!-- Spring -->
+            <div class="timeline-item spring">
+              <div class="timeline-badge"><i data-lucide="flower"></i> 봄</div>
+              <div class="timeline-card">
+                <div class="timeline-img" style="background-image: url('https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?auto=format&fit=crop&w=600&q=80')"></div>
+                <div class="timeline-body">
+                  <span class="season-label spring">4월 ~ 5월</span>
+                  <h3>부천 3대 봄꽃 축제 & 백만송이 장미축제</h3>
+                  <p>봄이 오면 원미산 진달래 축제, 도당산 벚꽃 축제, 춘덕산 복숭아꽃 축제가 부천을 아름답게 물들입니다. 5월 말에는 백만송이장미원에서 수억 송이의 형형색색 장미가 만개하여 황홀한 향기를 내뿜습니다.</p>
+                  <div class="fest-tags">
+                    <span>#원미산진달래</span>
+                    <span>#도당산벚꽃</span>
+                    <span>#백만송이장미원</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Summer -->
+            <div class="timeline-item summer">
+              <div class="timeline-badge"><i data-lucide="film"></i> 여름</div>
+              <div class="timeline-card">
+                <div class="timeline-img" style="background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80')"></div>
+                <div class="timeline-body">
+                  <span class="season-label summer">7월 ~ 9월</span>
+                  <h3>부천국제판타지영화제 (BIFAN) & BBIC</h3>
+                  <p>아시아 최대 규모의 장르 영화제인 BIFAN이 한여름 부천 전역을 영화 속 판타지 세상으로 바꿉니다. 세계 최고 댄서들이 우승을 겨루는 부천비보이국제챔피언십(BBIC)의 화려한 힙합 열기도 부천의 여름을 뜨겁게 달굽니다.</p>
+                  <div class="fest-tags">
+                    <span>#BiFan</span>
+                    <span>#세계비보이대회</span>
+                    <span>#영화의도시</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Autumn -->
+            <div class="timeline-item autumn">
+              <div class="timeline-badge"><i data-lucide="book-open"></i> 가을</div>
+              <div class="timeline-card">
+                <div class="timeline-img" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80')"></div>
+                <div class="timeline-body">
+                  <span class="season-label autumn">9월 ~ 10월</span>
+                  <h3>부천국제만화축제 (BICOF)</h3>
+                  <p>국내 최정상급 웹툰 작가들과 글로벌 코스플레이어들이 총집합하는 웹툰 팬들의 천국! 독특한 전시, 마켓, 작가 사인회, 코스튬플레이 챔피언십까지 온 가족과 키덜트가 모두 만족할 판타지 축제입니다.</p>
+                  <div class="fest-tags">
+                    <span>#웹툰의성지</span>
+                    <span>#코스프레대회</span>
+                    <span>#BICOF</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Winter -->
+            <div class="timeline-item winter">
+              <div class="timeline-badge"><i data-lucide="clapperboard"></i> 겨울</div>
+              <div class="timeline-card">
+                <div class="timeline-img" style="background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80')"></div>
+                <div class="timeline-body">
+                  <span class="season-label winter">10월 ~ 11월</span>
+                  <h3>부천국제애니메이션페스티벌 (BIAF)</h3>
+                  <p>대한민국 최초의 아카데미 공식 지정 국제영화제로서 전 세계 고품격 애니메이션 영화를 가장 먼저 만나볼 수 있습니다. 훌륭한 작가주의 애니메이션과 신진 아티스트들의 비전을 엿볼 수 있는 아늑하고 창의적인 연말 예술 축제입니다.</p>
+                  <div class="fest-tags">
+                    <span>#BIAF</span>
+                    <span>#아카데미인증</span>
+                    <span>#애니메이션영화제</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 2: Food & Gastronomy -->
+        <div id="sub-food-sub" class="subtab-content">
+          <div class="food-grid">
+            <!-- Food Item 1 -->
+            <div class="food-card">
+              <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1547928576-a4a33237eceb?auto=format&fit=crop&w=600&q=80')"></div>
+              <div class="food-body">
+                <span class="food-badge"><i data-lucide="cookie"></i> 전통 시장</span>
+                <h3>부천 자유시장 먹거리 타운</h3>
+                <p>부천역 바로 옆에 위치하여 70년이 넘는 역사를 간직한 대표 전통시장. 쫄깃한 닭강정, 3천원대 가성비 넘치는 손칼국수, 속이 꽉 찬 수제 만두, 줄 서서 먹는 호떡 등 풍부한 길거리 음식의 천국입니다.</p>
+                <div class="food-recommend">
+                  <strong>추천 맛집:</strong> 부천자유시장 내 소문난 떡볶이 및 장수 족발
+                </div>
+              </div>
+            </div>
+
+            <!-- Food Item 2 -->
+            <div class="food-card">
+              <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80')"></div>
+              <div class="food-body">
+                <span class="food-badge"><i data-lucide="flame"></i> 부천의 명물</span>
+                <h3>원조 조마루 감자탕 거리</h3>
+                <p>전국 감자탕 체인의 대명사인 '조마루 감자탕'의 본점이 부천 춘의역/원미동 근처에 있다는 사실! 푸짐한 우거지와 푹 끓여내 부드러운 살코기, 진하고 매콤칼칼한 깊은 맛의 국물은 부천에 와서 놓치지 말아야 할 대표 향토 미식입니다.</p>
+                <div class="food-recommend">
+                  <strong>추천 맛집:</strong> 조마루로 조마루감자탕 본가 및 형제 감자탕
+                </div>
+              </div>
+            </div>
+
+            <!-- Food Item 3 -->
+            <div class="food-card">
+              <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80')"></div>
+              <div class="food-body">
+                <span class="food-badge"><i data-lucide="beer"></i> 맛집 골목</span>
+                <h3>중상동 먹자골목 & 부천대 대학가</h3>
+                <p>백화점과 쇼핑몰이 집중된 중동과 상동 배후에는 부천에서 가장 화려한 외식 거리가 있습니다. 트렌디한 감성 술집, 한우 곱창, 숙성 삼겹살은 물론 아기자기하고 세련된 디저트 카페들이 가득해 밤늦게까지 사람들의 활기가 넘칩니다.</p>
+                <div class="food-recommend">
+                  <strong>추천 맛집:</strong> 상동 힐스테이트 먹자골목, 부천역 피노키오 광장 뒷골목 카페거리
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Popup Modal (Quick View) -->
+  <div id="spot-detail-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="닫기"><i data-lucide="x"></i></button>
+      <div class="modal-hero" id="modal-hero-img">
+        <div class="modal-badge-container">
+          <span class="modal-category-badge" id="modal-spot-category">자연/생태</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <h2 id="modal-spot-title" class="modal-title">상동호수공원</h2>
+        <div class="modal-meta-row">
+          <span class="meta-item text-primary"><i data-lucide="star"></i> 평점 <strong id="modal-spot-rating">4.8</strong></span>
+          <span class="meta-item"><i data-lucide="clock"></i> 추천 체류시간: <span id="modal-spot-duration">2시간</span></span>
+          <span class="meta-item"><i data-lucide="ticket"></i> 요금: <span id="modal-spot-price">무료</span></span>
+        </div>
+        <p id="modal-spot-desc" class="modal-description">상동호수공원은 도심 속 거대한 호수와 수변 산책로를 자랑하는 대표적인 휴식처입니다...</p>
+        
+        <div class="modal-details-grid">
+          <div class="modal-detail-box">
+            <h4><i data-lucide="map-pin"></i> 주소</h4>
+            <p id="modal-spot-address">경기도 부천시 원미구 길주로 16</p>
+          </div>
+          <div class="modal-detail-box">
+            <h4><i data-lucide="phone"></i> 연락처 / 운영시간</h4>
+            <p id="modal-spot-hours">032-123-4567 / 연중무휴 (일부 유료시설 제외)</p>
+          </div>
+          <div class="modal-detail-box colspan-2">
+            <h4><i data-lucide="check-circle"></i> 여행자들을 위한 꿀팁</h4>
+            <p id="modal-spot-tips" class="tip-text">해질녘 호수에 비치는 노을이 매우 아름다우니 저녁 직전에 방문하는 것을 추천합니다.</p>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="modal-add-planner-btn">이 장소를 내 계획에 담기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Layout Styling Target wrapper (Only visible during print) -->
+  <div id="print-only-layout">
+    <div class="print-header">
+      <h1>부천온 (Bucheon ON) - 나의 부천 여행 계획표</h1>
+      <p>출력 시간: <span id="print-time"></span></p>
+    </div>
+    <div id="print-content-area"></div>
+    <div class="print-footer">
+      부천온 웹사이트에서 언제든 일정을 편집하고 보관할 수 있습니다. 행복한 부천 여행 되세요!
+    </div>
+  </div>
+
+  <!-- App Footer -->
+  <footer id="app-footer">
+    <div class="footer-container">
+      <div class="footer-info">
+        <span class="footer-logo">부천<span>온</span></span>
+        <p>상상이 실현되는 문화도시, 경기도 부천시 여행 계획 가이드 애플리케이션입니다.</p>
+      </div>
+      <div class="footer-links">
+        <h4>유용한 바로가기</h4>
+        <ul>
+          <li><a href="https://www.bucheon.go.kr/" target="_blank" rel="noopener">부천시청 공식 홈페이지</a></li>
+          <li><a href="https://www.bucheon.go.kr/tour/index.do" target="_blank" rel="noopener">부천 문화관광 포털</a></li>
+          <li><a href="https://www.comicsmuseum.org/" target="_blank" rel="noopener">한국만화박물관</a></li>
+        </ul>
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 부천온 (Bucheon ON). All rights reserved. 본 웹앱의 컨텐츠는 오픈라이선스 및 관광 공공 데이터를 바탕으로 재구성되었습니다.
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Logic File -->
+  <script src="app.js"></script>
+</body>
+</html>
